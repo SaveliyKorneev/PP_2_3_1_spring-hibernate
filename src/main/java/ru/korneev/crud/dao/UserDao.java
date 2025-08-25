@@ -4,7 +4,7 @@ import ru.korneev.crud.models.User;
 
 import java.util.List;
 
-public interface UserDAO {
+public interface UserDao {
     List<User> index();
 
     User show(int id);

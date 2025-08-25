@@ -13,10 +13,12 @@ public class User {
 
     @NotEmpty(message = "Name should not be empty")
     @Size(min = 2, max = 30, message = "Name should be between 2 and 30 characters")
+    @Pattern(regexp = "^[a-zA-Zа-яА-Я\\s\\-']+$", message = "Name should contain only letters, spaces, hyphens and apostrophes")
     @Column(name = "name")
     private String name;
 
     @Min(value = 0, message = "Age should be greater than 0")
+    @Max(value = 150, message = "Age should be less than 150")
     @NotNull(message = "Age is required")
     @Column(name = "age")
     private int age;
@@ -69,10 +71,13 @@ public class User {
         this.email = email;
     }
 
-    public User(int id, String name, int age, String email) {
-        this.id = id;
-        this.name = name;
-        this.age = age;
-        this.email = email;
+    @Override
+    public String toString() {
+        return "User{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", age=" + age +
+                ", email='" + email + '\'' +
+                '}';
     }
 }

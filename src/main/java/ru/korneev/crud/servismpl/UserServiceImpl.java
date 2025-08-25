@@ -1,22 +1,20 @@
 package ru.korneev.crud.servismpl;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.korneev.crud.dao.UserDAO;
+import ru.korneev.crud.dao.UserDao;
 import ru.korneev.crud.models.User;
 
 import java.util.List;
 
 @Service
-public class UserServis implements UserServisMpl {
+public class UserServiceImpl implements UserService {
 
-    private UserDAO userDAO;
+    private UserDao userDAO;
 
     @Autowired
-    public UserServis(UserDAO userDAO) {
+    public UserServiceImpl(UserDao userDAO) {
         this.userDAO = userDAO;
     }
 

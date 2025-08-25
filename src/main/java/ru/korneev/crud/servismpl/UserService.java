@@ -4,7 +4,7 @@ import ru.korneev.crud.models.User;
 
 import java.util.List;
 
-public interface UserServisMpl {
+public interface UserService {
     List<User> index();
 
     User show(int id);
